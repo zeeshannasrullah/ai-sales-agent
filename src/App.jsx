@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import './App.css'
 import AIConversation from './components/AIConversation'
+import RecommendationEngine from './components/RecommendationEngine'
+import ObjectionHandling from './components/ObjectionHandling'
 
 function App() {
   const [activeSection, setActiveSection] = useState('problem')
@@ -39,6 +41,8 @@ function App() {
   <section className="section">
     <h1>Meet the AI Sales Agent</h1>
     <AIConversation />
+    <RecommendationEngine />
+    <ObjectionHandling />
   </section>
 )}
     </div>
