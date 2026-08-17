@@ -65,11 +65,15 @@
     font-weight: 600;
     font-size: 0.95rem;
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: background-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+      color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 
     &:hover {
       color: var(--text-h);
       background: var(--surface-2);
+      transform: translateY(-1px) scale(1.02);
     }
     &:focus-visible {
       outline: 2px solid var(--accent-2);
@@ -80,6 +84,9 @@
       color: #fff;
       box-shadow: var(--shadow-glow);
     }
+    &.active:hover {
+      transform: translateY(-1px) scale(1.02);
+    }
   }
 }
 
@@ -87,14 +94,14 @@
 
 .section {
   padding: 48px 32px 64px;
-  animation: fadeInUp 0.5s ease both;
+  animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
   text-align: left;
 }
 
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
@@ -211,14 +218,21 @@
     font-weight: 600;
     font-size: 0.95rem;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+      color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 
     &:hover {
       border-color: var(--accent);
       background: var(--accent-bg);
       color: var(--accent-2);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(139, 92, 246, 0.25);
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+    }
+    &:active {
+      transform: translateY(-1px) scale(1.01);
     }
     &:focus-visible {
       outline: 2px solid var(--accent-2);
@@ -303,7 +317,9 @@ input[type='range'] {
     border-radius: var(--radius-md);
     color: var(--text);
     font-size: 0.95rem;
-    transition: border-color 0.2s ease, transform 0.2s ease;
+    transition: border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 
     strong {
       color: var(--text-h);
@@ -311,7 +327,8 @@ input[type='range'] {
 
     &:hover {
       border-color: var(--accent-border);
-      transform: translateX(4px);
+      transform: translateX(4px) scale(1.015);
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.2);
     }
   }
 }
@@ -379,10 +396,33 @@ input[type='range'] {
   white-space: nowrap;
   box-sizing: border-box;
   box-shadow: 0 4px 14px rgba(139, 92, 246, 0.35);
-  transition: width 0.4s ease;
-  /* the JSX sets an inline `background: var(--accent)` (flat color); this
-     !important swaps it for the brand gradient without touching the .jsx */
+  /* the JSX sets an inline `background` and `width`; !important swaps the
+     background for the brand gradient, and the keyframe's omitted `to`
+     falls back to the inline width — both without touching the .jsx */
   background: var(--gradient-brand) !important;
+  animation: growFill 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes growFill {
+  from {
+    width: 0;
+  }
+}
+
+.funnel-row:nth-child(1) .funnel-fill {
+  animation-delay: 0.05s;
+}
+.funnel-row:nth-child(2) .funnel-fill {
+  animation-delay: 0.13s;
+}
+.funnel-row:nth-child(3) .funnel-fill {
+  animation-delay: 0.21s;
+}
+.funnel-row:nth-child(4) .funnel-fill {
+  animation-delay: 0.29s;
+}
+.funnel-row:nth-child(5) .funnel-fill {
+  animation-delay: 0.37s;
 }
 
 .funnel-note {
@@ -417,10 +457,13 @@ input[type='range'] {
   border: 1px solid var(--surface-border);
   border-radius: var(--radius-md);
   padding: 20px;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
   &:hover {
-    transform: translateY(-4px);
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 28px rgba(139, 92, 246, 0.2);
   }
 
   h3 {
@@ -437,6 +480,10 @@ input[type='range'] {
   background: var(--good-bg);
   border-color: var(--good-border);
   box-shadow: 0 8px 24px rgba(52, 211, 153, 0.15);
+
+  &:hover {
+    box-shadow: 0 12px 28px rgba(52, 211, 153, 0.3);
+  }
 
   h3 {
     color: var(--good);
