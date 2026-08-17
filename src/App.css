@@ -161,6 +161,93 @@
   }
 }
 
+.funnel-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+  text-align: left;
+}
+
+.funnel-label {
+  width: 180px;
+  flex-shrink: 0;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.funnel-track {
+  flex: 1;
+  background: var(--code-bg);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.funnel-fill {
+  min-width: fit-content;
+  padding: 6px 10px;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 14px;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.funnel-note {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.impact-columns {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  text-align: left;
+}
+
+.impact-card {
+  flex: 1;
+  min-width: 220px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+
+  h3 {
+    font-size: 15px;
+    margin: 0 0 12px;
+    color: var(--text-h);
+  }
+}
+
+.impact-card-highlight {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
+.impact-metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+
+  &:first-of-type {
+    border-top: none;
+  }
+}
+
+.impact-label {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.impact-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
 .ticks {
   position: relative;
   width: 100%;

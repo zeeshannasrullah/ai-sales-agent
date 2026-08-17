@@ -3,6 +3,8 @@ import './App.css'
 import AIConversation from './components/AIConversation'
 import RecommendationEngine from './components/RecommendationEngine'
 import ObjectionHandling from './components/ObjectionHandling'
+import SalesFunnel from './components/SalesFunnel'
+import BusinessImpact from './components/BusinessImpact'
 
 function App() {
   const [activeSection, setActiveSection] = useState('problem')
@@ -43,6 +45,8 @@ function App() {
     <AIConversation />
     <RecommendationEngine />
     <ObjectionHandling />
+    <SalesFunnel />
+    <BusinessImpact />
   </section>
 )}
     </div>
