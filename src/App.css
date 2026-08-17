@@ -1,44 +1,90 @@
-/* Bold dark theme — overrides the tokens defined in index.css.
+/* Bold light theme — overrides the tokens defined in index.css.
    Loaded after index.css, so this :root wins regardless of OS light/dark
-   preference: this presentation always renders in its own dark theme. */
+   preference: this presentation always renders in its own light theme.
+   The violet->cyan brand gradient (--accent / --accent-2 / --gradient-brand)
+   is unchanged from the dark theme — only the neutrals moved to light. */
 :root {
-  --bg: #0a0a0f;
-  --surface: #13141c;
-  --surface-2: #1a1c27;
-  --surface-border: rgba(148, 163, 184, 0.12);
-  --surface-border-strong: rgba(148, 163, 184, 0.28);
+  --bg: #f9f8fd;
+  --surface: #ffffff;
+  --surface-2: #f3f1fb;
+  --surface-border: rgba(24, 24, 27, 0.08);
+  --surface-border-strong: rgba(24, 24, 27, 0.16);
 
-  --text: #94a3b8;
-  --text-h: #f8fafc;
-  --text-muted: #64748b;
+  --text: #475569;
+  --text-h: #18181b;
+  --text-muted: #52525b;
   --border: var(--surface-border);
   --code-bg: var(--surface-2);
 
   --accent: #8b5cf6;
   --accent-2: #22d3ee;
-  --accent-bg: rgba(139, 92, 246, 0.14);
-  --accent-border: rgba(139, 92, 246, 0.45);
+  /* darker "ink" steps of the same two hues, for readable text/labels on
+     the light surface — the flat --accent/--accent-2 values are too light
+     to use as body text once the background is white */
+  --accent-ink: #6d28d9;
+  --accent-2-ink: #0e7490;
+  --accent-bg: rgba(139, 92, 246, 0.08);
+  --accent-border: rgba(139, 92, 246, 0.35);
   --gradient-brand: linear-gradient(135deg, #8b5cf6 0%, #22d3ee 100%);
 
-  --good: #34d399;
-  --good-bg: rgba(52, 211, 153, 0.12);
-  --good-border: rgba(52, 211, 153, 0.4);
+  --good: #059669;
+  --good-bg: rgba(5, 150, 105, 0.08);
+  --good-border: rgba(5, 150, 105, 0.35);
 
-  --danger: #fb7185;
+  --danger: #e11d48;
 
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
 
-  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
-  --shadow-glow: 0 0 32px rgba(139, 92, 246, 0.35);
+  --shadow-card: 0 8px 24px rgba(24, 24, 27, 0.08), 0 2px 6px rgba(24, 24, 27, 0.04);
+  --shadow-glow: 0 0 24px rgba(139, 92, 246, 0.28);
 }
 
 #root {
   border-inline: none;
+  /* pure-CSS "mesh gradient": several soft, low-opacity radial blobs in the
+     brand hues (plus two quieter secondary hues) layered behind the content */
   background:
-    radial-gradient(circle at 12% 0%, rgba(139, 92, 246, 0.14), transparent 42%),
-    radial-gradient(circle at 88% 18%, rgba(34, 211, 238, 0.1), transparent 42%);
+    radial-gradient(circle at 8% 6%, rgba(139, 92, 246, 0.16), transparent 38%),
+    radial-gradient(circle at 92% 10%, rgba(34, 211, 238, 0.14), transparent 38%),
+    radial-gradient(circle at 12% 88%, rgba(244, 114, 182, 0.1), transparent 40%),
+    radial-gradient(circle at 90% 92%, rgba(52, 211, 153, 0.08), transparent 40%),
+    var(--bg);
+}
+
+/* Rotating photo background — sits behind nav/section content, in front of
+   #root's own mesh-gradient background (an opaque layer can't let anything
+   behind it show through, so this paints just above that, below everything
+   else). .app establishes its own stacking context so the fixed, negative
+   z-index photo layer is scoped correctly relative to its siblings. */
+
+.app {
+  position: relative;
+  z-index: 0;
+}
+
+.bg-photo-layer {
+  position: fixed;
+  inset: -8px;
+  z-index: -1;
+  filter: blur(3px);
+}
+
+.bg-photo {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.8s ease;
+}
+
+.bg-photo-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 20, 0.6);
 }
 
 /* Nav */
@@ -51,7 +97,7 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(10, 10, 15, 0.75);
+  background: rgba(255, 255, 255, 0.75);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--surface-border);
@@ -76,7 +122,7 @@
       transform: translateY(-1px) scale(1.02);
     }
     &:focus-visible {
-      outline: 2px solid var(--accent-2);
+      outline: 2px solid var(--accent-ink);
       outline-offset: 2px;
     }
     &.active {
@@ -195,7 +241,7 @@
     color: var(--text-h);
 
     strong {
-      color: var(--accent-2);
+      color: var(--accent-2-ink);
     }
   }
 
@@ -227,7 +273,7 @@
     &:hover {
       border-color: var(--accent);
       background: var(--accent-bg);
-      color: var(--accent-2);
+      color: var(--accent-2-ink);
       transform: translateY(-2px) scale(1.03);
       box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
     }
@@ -235,7 +281,7 @@
       transform: translateY(-1px) scale(1.01);
     }
     &:focus-visible {
-      outline: 2px solid var(--accent-2);
+      outline: 2px solid var(--accent-ink);
       outline-offset: 2px;
     }
   }
@@ -276,7 +322,7 @@ input[type='range'] {
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    background: var(--text-h);
+    background: var(--surface);
     border: 3px solid var(--accent);
     box-shadow: 0 0 0 4px var(--accent-bg), 0 4px 12px rgba(0, 0, 0, 0.4);
     cursor: pointer;
@@ -295,7 +341,7 @@ input[type='range'] {
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    background: var(--text-h);
+    background: var(--surface);
     border: 3px solid var(--accent);
     box-shadow: 0 0 0 4px var(--accent-bg);
     cursor: pointer;
@@ -479,10 +525,10 @@ input[type='range'] {
 .impact-card-highlight {
   background: var(--good-bg);
   border-color: var(--good-border);
-  box-shadow: 0 8px 24px rgba(52, 211, 153, 0.15);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.15);
 
   &:hover {
-    box-shadow: 0 12px 28px rgba(52, 211, 153, 0.3);
+    box-shadow: 0 12px 28px rgba(16, 185, 129, 0.3);
   }
 
   h3 {

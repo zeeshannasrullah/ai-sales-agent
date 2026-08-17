@@ -5,12 +5,14 @@ import RecommendationEngine from './components/RecommendationEngine'
 import ObjectionHandling from './components/ObjectionHandling'
 import SalesFunnel from './components/SalesFunnel'
 import BusinessImpact from './components/BusinessImpact'
+import BackgroundLayer from './components/BackgroundLayer'
 
 function App() {
   const [activeSection, setActiveSection] = useState('problem')
 
   return (
     <div className="app">
+      <BackgroundLayer />
       <nav className="nav">
         <button
           className={activeSection === 'problem' ? 'active' : ''}
