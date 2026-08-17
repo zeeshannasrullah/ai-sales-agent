@@ -64,9 +64,9 @@ ai-sales-agent/
 
 1. ✅ Environment ready (Node, npm, Git, Claude Code all confirmed working)
 2. ✅ Project scaffolded (Vite + React + ESLint), first commit made
-3. ⬜ Basic presentation skeleton — navigation + "Problem" section
-4. ⬜ AI conversation simulation (clickable customer choices)
-5. ⬜ Recommendation engine + budget slider
+3. ✅ Basic presentation skeleton — navigation + "Problem" section
+4. ✅ AI conversation simulation (clickable customer choices)
+5. ✅ Recommendation engine + budget slider
 6. ⬜ Objection handling demo
 7. ⬜ Sales funnel + business impact charts
 8. ⬜ Visual polish / design system
@@ -80,6 +80,21 @@ ai-sales-agent/
   pieces multiply.
 - No backend/API integration in this phase — everything is mock data. A real
   backend or AI API is a possible *future* phase, not part of the current scope.
+
+## Autonomy & Approval Rules
+
+Once a phase/task is described, Claude Code may create/edit project files and run
+standard dev commands (`npm run dev`, `npm run lint`, `git add`, `git commit`)
+without asking for per-step confirmation.
+
+However, Claude Code MUST stop and ask before:
+- Installing any new npm package or dependency not already in `package.json`
+- Installing or downloading any browser automation tool (Playwright, Puppeteer,
+  Chromium binaries, etc.) — UI verification is done manually by the human in
+  the browser, not via automated testing tools
+- Deleting any file or folder outside of `node_modules` or temp/scratch directories
+- Running `git push` or touching any GitHub/remote configuration
+- Any action that installs software, costs money, or is hard to reverse
 
 ## Notes for Future Sessions
 
