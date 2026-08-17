@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import AIConversation from './components/AIConversation'
 
 function App() {
   const [activeSection, setActiveSection] = useState('problem')
@@ -35,11 +36,11 @@ function App() {
       )}
 
       {activeSection === 'solution' && (
-        <section className="section">
-          <h1>Coming soon: The Solution</h1>
-          <p>This section is next on our roadmap.</p>
-        </section>
-      )}
+  <section className="section">
+    <h1>Meet the AI Sales Agent</h1>
+    <AIConversation />
+  </section>
+)}
     </div>
   )
 }
